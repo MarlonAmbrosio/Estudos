@@ -1,0 +1,54 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:auto;max-width:540px;background:#f5f6fc;color:#202544;font:15px/1.45 system-ui,sans-serif}
+main{padding:20px 18px 110px}
+header,.row,nav,button,.bar,.stat{display:flex;align-items:center;gap:10px}
+header,.row{justify-content:space-between}
+header{font-size:21px;letter-spacing:-.8px;font-weight:950;margin-bottom:22px}
+svg{width:23px;height:23px;flex-shrink:0;vertical-align:middle}
+button{justify-content:center;border:0;border-radius:16px;background:#ebe9ff;color:#593cce;min-height:44px;padding:10px 14px;font:bold 15px system-ui;cursor:pointer}
+button:active{transform:translateY(2px)}
+button:disabled{opacity:.5}
+.primary,.mint{width:100%;margin:14px 0 5px;background:#6945ed;box-shadow:0 4px #4426b2;color:white;padding:14px;font-weight:850}
+.mint{background:#59f1b1;color:#102d3a;box-shadow:0 4px #22b980}
+h1,h2,h3,p{margin:0}
+h1{font-size:27px;letter-spacing:-1px;line-height:1.18}
+h2{font-size:19px;letter-spacing:-.55px;margin:23px 0 12px}
+h3{font-size:16px}
+p,small{color:#686e88;font-size:13px}
+p{margin:6px 0 10px}
+section,.tile{background:white;border:1px solid #e6e7f2;border-radius:22px;padding:16px;margin:11px 0;box-shadow:0 3px #e7e9f4}
+.quest{background:linear-gradient(125deg,#5936d7,#8053fe);color:white;position:relative;overflow:hidden;border:0;padding:19px;box-shadow:0 4px #4624ac}
+.quest p{color:#f1eaff;max-width:57%}
+.quest h1{max-width:59%;margin-top:12px}
+.quest button{position:relative}
+.hero{width:48%;height:166px;position:absolute;right:-3%;top:3px}
+.tag{font-weight:850;letter-spacing:1.4px;font-size:11px;text-transform:uppercase}
+.pill{display:inline-flex;align-items:center;gap:4px;background:#fff0da;color:#b54a08;font-size:14px;letter-spacing:0;border-radius:20px;padding:6px 10px}
+.bar{height:10px;border-radius:10px;background:#ebeaf6;overflow:hidden;margin:9px 0}
+.bar i{border-radius:10px;height:100%;background:#7955fb}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.tile{align-items:flex-start;flex-direction:column;gap:3px;margin:0;color:inherit;font-size:22px}
+.tile small{font-weight:600}
+.stat{width:100%;justify-content:space-between}
+.icon{width:39px;height:39px;display:grid;place-items:center;border-radius:14px;background:var(--bg,#eeeaff);color:var(--fg,#6945ed);flex-shrink:0}
+nav{position:fixed;bottom:0;width:100%;max-width:540px;padding:9px 6px 12px;background:white;border-top:1px solid #e3e5ef;justify-content:space-around;gap:0;z-index:2}
+nav button{background:white;color:#737895;flex-direction:column;font-size:11px;padding:7px 6px;flex:1;gap:4px}
+nav .active{background:#eeeaff;color:#623fd7}
+aside{position:fixed;inset:0;background:#13153688;z-index:4;display:flex;align-items:flex-end;justify-content:center}
+[hidden]{display:none!important}
+article{background:#fafaff;padding:20px 19px 32px;border-radius:24px 24px 0 0;width:100%;max-width:540px;max-height:94%;overflow:auto}
+output{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);padding:13px 18px;border-radius:17px;background:#232544;color:white;z-index:10;width:max-content;max-width:90%}
+input,select{display:block;width:100%;min-width:0;padding:12px;border-radius:13px;background:white;border:1px solid #d8d9ea;color:inherit;font:16px system-ui;margin-top:4px}
+label{display:block;font-size:13px;font-weight:700;margin-top:12px;min-width:0}
+.line{display:flex;gap:11px;align-items:center;padding:12px 0}
+.line+.line{border-top:1px solid #eeeef6}
+.grow{flex:1;min-width:0;overflow-wrap:anywhere}
+img{width:52px;height:52px;border-radius:14px;object-fit:cover}
+.center{text-align:center}
+.clock{font-size:52px;font-weight:900;font-variant-numeric:tabular-nums;color:#6440e2}
+.week{display:flex;justify-content:space-between;text-align:center;font-size:12px;color:#60657d}
+.week b{display:block;margin-top:5px;padding:6px;border-radius:50%;width:30px;background:#f2f2fa}
+.week .done{background:#59f1b1;color:#123838}
+em{font-style:normal;color:#6c48eb}
+.danger{color:#ae3049;background:#ffeced}
+@media(max-width:355px){main{padding:15px 11px 100px}h1{font-size:23px}.quest{padding:14px}.tile{padding:12px}.row{gap:6px}}

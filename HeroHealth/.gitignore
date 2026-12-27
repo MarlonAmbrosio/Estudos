@@ -1,0 +1,7 @@
+build/
+*.jks
+*.keystore
+*.apk
+assets/*.txt
+assets/*.onnx
+
