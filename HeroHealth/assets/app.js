@@ -59,6 +59,7 @@ let pts=days().reduce((a,d)=>a+xp(d),0)
 $('nav').hidden=!!session
 $('nav').innerHTML=['Hoje','Treino','Nutrição','Ranking','Perfil'].map((s,i)=>btn(ic(i)+s,`go(${i})`,page==i?'active':'')).join('')
 main.innerHTML=`<header><span><em>${ic(9)}Hero</em>Health</span><span class="pill">${ic(6)} ${streak()} d</span></header>`+(session?training():[home,workout,nutrition,rank,profile][page](pts))
+if(session)animateDemo()
 }
 function home(pts){
 let p=db.p,done=total('train'),water=total('water'),steps=db.steps[day()]||0
@@ -92,6 +93,7 @@ ${num('target','Meta pessoal de água (ml)',p.target||2000,100,6000)}
 function updateProfile(){
 let p={name:val('name').trim()||'Herói'}
 for(let key of ['age','sex','weight','height','goal','level','load','diet','impact','target'])p[key]=n(key)
+if(db.p?.level===p.level&&db.p.impact===p.impact&&((bmi()>=30)===(p.weight/(p.height/100)**2>=30)))p.variants=db.p.variants
 db.p=p
 db.weights=db.weights.filter(w=>w.date!=day())
 db.weights.unshift({date:day(),weight:p.weight})
@@ -125,35 +127,55 @@ ${num('mins','Outros minutos ativos além do treino',total('minutes'),0,1440)}
 <button class="primary">Atualizar atividade</button></form>`)}
 function setActivity(){db.steps[day()]=Math.round(n('count'));db.logs=db.logs.filter(l=>l.date!=day()||l.kind!='minutes');db.logs.push({kind:'minutes',amount:n('mins'),date:day()});save();go(0)}
 const moves=[
-['Marcha no lugar','Alterne os pés, soltando os braços em ritmo confortável.'],
-['Agachamento','Leve o quadril para trás, mantenha os pés apoiados e suba devagar.'],
-['Flexão na parede','Mãos na parede à altura dos ombros. Flexione os cotovelos e empurre.'],
-['Ponte de glúteos','Deite de costas com os joelhos dobrados. Eleve o quadril sem arquear a lombar.'],
-['Prancha de joelhos','Apoie antebraços e joelhos. Alinhe ombros e quadril, respirando normalmente.'],
-['Flexão de braços','Corpo alinhado. Desça com controle, aproxime o peito do chão e empurre.'],
-['Passo lateral','Dê um passo para o lado e junte os pés. Alterne os lados.'],
-['Polichinelo','Abra pernas e braços, depois volte ao centro. Aterrisse suavemente.'],
-['Perdigueiro','Em quatro apoios, estenda braço e perna opostos sem girar o tronco. Alterne.'],
-['Volta à calma','Caminhe devagar e respire sem prender o ar.'],
-['Elevação em W','De bruços, dobre os cotovelos em W e levante levemente os braços, aproximando as escápulas.']]
+['Marcha no lugar','Alterne os pés e balance os braços em ritmo confortável.','Aquecimento'],
+['Agachamento livre','Leve o quadril para trás. Mantenha os calcanhares apoiados e os joelhos na direção dos pés.','Pernas'],
+['Flexão na parede','Apoie as mãos na parede na altura dos ombros. Aproxime o peito e empurre sem dobrar o quadril.','Peito e tríceps'],
+['Ponte de glúteos','De costas, mantenha os pés no chão. Eleve o quadril até alinhar ombros, quadril e joelhos.','Glúteos'],
+['Prancha de joelhos','Apoie antebraços e joelhos. Sustente o alinhamento dos ombros até os joelhos e respire.','Abdômen · isometria'],
+['Flexão de braços','Mãos abaixo dos ombros. Desça o peito e empurre o chão, mantendo o corpo alinhado.','Peito e tríceps'],
+['Flexão de joelhos','Apoie os joelhos e as mãos. Flexione os cotovelos e suba com tronco e quadril juntos.','Peito e tríceps'],
+['Prancha frontal','Cotovelos sob os ombros. Apoie os pés e mantenha o quadril alinhado, respirando normalmente.','Abdômen · isometria'],
+['Escalador controlado','Em prancha alta, traga um joelho de cada vez em direção ao peito. Mantenha o quadril estável.','Abdômen e ombros'],
+['Marcha leve','Diminua o ritmo aos poucos. Relaxe os ombros e respire confortavelmente.','Volta à calma'],
+['Avanço reverso','Dê um passo para trás e flexione os joelhos. Empurre o chão com o pé da frente para retornar. Alterne os lados.','Pernas e equilíbrio'],
+['Agachamento com pausa','Desça de forma controlada e faça uma breve pausa antes de subir. Mantenha o pé todo no chão.','Pernas · controle'],
+['Dead bug','De costas, estenda o braço e a perna oposta. Volte e troque de lado sem deixar a lombar arquear.','Estabilidade do tronco'],
+['Flexão lenta','Desça em três segundos mantendo o tronco firme. Empurre o chão para subir e repita sem pressa.','Peito e tríceps · controle']]
 const low=()=>db.p.impact||!db.p.level||bmi()>=30
-const focus=()=>['Força total','Circuito ativo','Mais resistência'][db.p.goal]
+const focus=()=>['Força e controle','Circuito de força','Resistência'][db.p.goal]
+const progressions=[[2,6,5,13],[1,11,10],[4,7],[12,8]]
 function plan(){
-let {goal,level}=db.p, cardio=low()?6:7,push=low()?2:5
-let list=[[1,push,3,10,4],[cardio,1,0,push,8],[0,cardio,1,8,3]][goal]
-let rounds=level+1,secs=[25,35,40][level],rest=[30,25,20][level],seq=[[0,60]]
+const {goal,level}=db.p
+const defaults=[low()?2:level===1?6:5,low()?1:level===1?11:10,low()?4:7,low()?12:8]
+const [push,squat,hold,core]=progressions.map((options,i)=>options.includes(db.p.variants?.[i])?db.p.variants[i]:defaults[i])
+const list=[[push,squat,hold,3,core],[squat,push,core,3,hold],[core,squat,push,3,hold]][goal]
+const rounds=level+1,secs=[[25,35,40],[25,30,35],[25,40,45]][goal][level],rest=[40,25,30][goal],seq=[[0,60]]
 for(let r=0;r<rounds;r++)for(let i of list)seq.push([i,secs],[-1,rest])
 seq.pop();seq.push([9,60]);return {list,rounds,secs,rest,seq}}
+function preview(id){
+let [name,cue,area]=moves[id]
+let group=progressions.findIndex(g=>g.includes(id))
+popup(name,`<p>${area} · Vista lateral</p>${demonstration(id)}
+${[4,7].includes(id)?'<b>Posição estática</b>':`<div class="row">${btn('Pausar',"demoControl(this,'pause')")}${btn('Câmera lenta',"demoControl(this,'slow')")}</div>`}
+<section>${cue}</section>
+${group<0?'':`<h2>Escolha sua variação</h2><div class="options">${progressions[group].map(i=>btn(moves[i][0],`preview(${i})`,i===id?'chosen':'')).join('')}</div>
+${plan().list.includes(id)?btn('Voltar ao treino','closePop()','primary'):btn('Usar esta variação',`choose(${group},${id})`,'primary')}`}`)
+animateDemo()}
+function choose(group,id){
+db.p.variants={...db.p.variants,[group]:id};save();closePop();render();toast('Variação salva')}
 function workout(){
 if(!db.p)return setup()
 let {list,rounds,secs,rest,seq}=plan()
-return `<h1>Treino em casa</h1><section class="quest">${hero}<span class="tag">Peso corporal</span><h1>${focus()}</h1><p>${Math.ceil(seq.reduce((a,x)=>a+x[1],0)/60)} min · ${rounds}x circuito</p>${total('train')?btn('Missão concluída ✓','go(3)','mint'):btn('Iniciar treino','start()','mint')}</section>
-<p>Faça uma preparação leve antes de começar. Treine em dias alternados e descanse conforme necessário. Pare se sentir dor ou tontura.</p>
-<h2>Seu circuito</h2><p>1 min de marcha · ${secs}s por exercício · ${rest}s de pausa · 1 min de volta à calma</p><section>${list.map(i=>line(1,...moves[i])).join('')}</section>`}
+return `<h1>Calistenia em casa</h1><section class="quest">${hero}<span class="tag">${levels[db.p.level]}</span><h1>${focus()}</h1><p>${Math.ceil(seq.reduce((a,x)=>a+x[1],0)/60)} min · ${rounds}x circuito</p>${total('train')?btn('Missão concluída ✓','go(3)','mint'):btn('Iniciar treino','start()','mint')}</section>
+<h2>Seu circuito</h2><p>Toque em Ver para estudar o movimento ou escolher uma variação. Faça as repetições com controle, no seu ritmo.</p>
+<section>${[0,...list,9].map((id,k)=>`<div class="line"><span class="icon">${k===0||k===6?ic(8):k}</span><div class="grow"><b>${moves[id][0]}</b><br><small>${k===0||k===6?60:secs}s · ${moves[id][2]}</small></div>${btn('▷ Ver',`preview(${id})`)}</div>`).join('')}</section>
+<p>${rest}s de descanso entre exercícios. Aqueça antes de começar e faça pausas extras quando precisar. Treine em dias alternados. Pare se sentir dor ou tontura.</p>`}
 function start(){session={seq:plan().seq,index:0,t:0,seconds:0,last:Date.now(),paused:false};render();scrollTo(0,0)}
 function training(){
-let s=session,[i,len]=s.seq[s.index],m=moves[i]||['Descanso','Respire e se prepare para o próximo movimento.']
-return `<section class="center"><small>Etapa ${s.index+1} de ${s.seq.length}</small>${bar(s.index+1,s.seq.length)}<h1>${m[0]}</h1><div class="clock">${Math.ceil(len-s.t)}s</div><p>${m[1]}</p>${btn(s.paused?'Continuar':'Pausar','pause()','primary')}<br>${btn('Sair do treino','stopWorkout()','danger')}</section>`}
+let s=session,[i,len]=s.seq[s.index],next=s.seq[s.index+1]?.[0],id=i<0?next:i
+return `<section class="center live"><div class="row"><small>${i<0?'Descanso':'Etapa '+(s.index+1)+' de '+s.seq.length}</small><strong class="clock">${Math.ceil(len-s.t)}s</strong></div>${bar(s.index+1,s.seq.length)}
+${i<0?'<small>A seguir</small>':''}<h2>${moves[id][0]}</h2>${demonstration(id)}<p>${moves[id][1]}</p>
+${btn(s.paused?'Continuar':'Pausar','pause()','primary')}${btn('Sair do treino','stopWorkout()','danger')}</section>`}
 function pause(){session.paused=!session.paused;session.last=Date.now();render()}
 function stopWorkout(){session.paused=true;render();popup('Encerrar treino?',`<p>A sessão incompleta não rende XP.</p>${btn('Sair','session=null;go(1)','danger')}`)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&session&&!session.paused)pause()})

@@ -52,3 +52,15 @@ img{width:52px;height:52px;border-radius:14px;object-fit:cover}
 em{font-style:normal;color:#6c48eb}
 .danger{color:#ae3049;background:#ffeced}
 @media(max-width:355px){main{padding:15px 11px 100px}h1{font-size:23px}.quest{padding:14px}.tile{padding:12px}.row{gap:6px}}
+.demo{display:block;width:100%;height:auto;max-height:36vh;object-fit:contain;background:radial-gradient(ellipse at center,#fff,#f0edff);border-radius:18px;margin:12px 0}
+.options{display:flex;flex-wrap:wrap;gap:6px}
+.options button{font-size:13px}
+.chosen{background:#563dcc;color:white}
+.live{padding:12px 16px}
+.live .clock{font-size:32px}
+.live h2{font-size:22px;margin:6px 0}
+.live .danger{margin:12px auto 0}
+.live p{font-size:15px;color:#414563}
+.live .demo{max-height:30vh}
+@media(max-height:660px){main:has(.live){padding:8px 12px}main:has(.live) header{display:none}.live .demo{max-height:25vh}}
+

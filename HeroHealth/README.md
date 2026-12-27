@@ -5,7 +5,7 @@ Aplicativo Android em português para organizar treinos com peso corporal e acom
 ## Primeiro uso
 
 1. Toque em **Criar meu plano**. Informe apelido, idade, peso, altura, equação, rotina, objetivo e preferências. Em **Perfil**, atualize o peso para acompanhar a evolução.
-2. Em **Treino**, confira as instruções antes de iniciar. O cronômetro pausa se o app ficar oculto. A sessão completa rende 50 XP. Os primeiros registros de refeição e água do dia rendem 10 XP cada. O ranking compara dias da mesma pessoa.
+2. Em **Treino**, toque em **Ver** para estudar a demonstração de perfil de cada exercício. Use pausa e câmera lenta nos movimentos dinâmicos. As pranchas mostram uma posição fixa. Escolha a variação adequada e toque em **Usar esta variação**. As escolhas são salvas até mudar de nível, faixa de impacto ou preferência de impacto. Durante as pausas, confira o próximo exercício. O cronômetro pausa se o app ficar oculto. A sessão completa rende 50 XP. Os primeiros registros de refeição e água do dia rendem 10 XP cada. O ranking compara dias da mesma pessoa.
 3. Em **Nutrição**, use + e escolha uma imagem da galeria. Confira a sugestão, o peso em gramas e a estimativa de calorias. Para pratos mistos, registre os ingredientes separadamente. A data e o horário vêm da foto quando há metadados compatíveis. Caso contrário, o app usa o horário atual. Ajuste antes de salvar. Para água, informe o volume manualmente.
 4. Toque em **Passos** para ativar o sensor opcional. O contador usa a diferença entre leituras em primeiro plano. Ao voltar, a primeira leitura inicia outro intervalo. Também é possível informar o total do dia e minutos de outras atividades.
 
